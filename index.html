@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gembali Amrutha Varshini | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-light: #f4f4f4;
+            --text-color: #333;
+            --white: #ffffff;
+            --status-progress: #e67e22; /* Orange */
+            --status-done: #27ae60;    /* Green */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        #hero .hero-content {
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        #hero h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 10px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        /* Sections General */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        /* About Section */
+        #about {
+            background: var(--white);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: var(--bg-light);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .tags span {
+            display: inline-block;
+            background: #e1e8ed;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin: 5px 2px;
+        }
+
+        /* Projects Section */
+        #projects {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .project-info {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .status {
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        /* Education Section */
+        #education {
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .edu-block {
+            background: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* Simplified for mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">Amrutha Varshini</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Gembali Amrutha Varshini</h1>
+            <h2>Computer Science Student | Data Science Specialist</h2>
+            <p>Passionate about creating smart solutions with Python, Java, and Data Analytics.</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="container">
+            <p>I am a B.Tech student at <strong>Gayatri Vidya Parishad College of Engineering</strong>, specializing in Data Science. I have a strong foundation in Mathematics, Linear Algebra, and Calculus. Currently, I am expanding my technical skillset by building applications that solve real-world problems.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3><i class="fas fa-code"></i> Programming</h3>
+                <div class="tags">
+                    <span>Python</span>
+                    <span>Java</span>
+                    <span>C/C++</span>
+                    <span>Bash</span>
+                    <span>MySQL</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><i class="fas fa-chart-bar"></i> Data Science</h3>
+                <div class="tags">
+                    <span>NumPy</span>
+                    <span>Pandas</span>
+                    <span>Matplotlib</span>
+                    <span>TensorFlow/Keras</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3><i class="fas fa-brain"></i> Core Concepts</h3>
+                <div class="tags">
+                    <span>Data Structures</span>
+                    <span>Algorithms</span>
+                    <span>OOP</span>
+                    <span>Operating Systems</span>
+                    <span>Software Engineering</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <div class="project-info">
+                    <p class="status" style="color: var(--status-done);">Completed</p>
+                    <h3>Stock Price Prediction</h3>
+                    <p>Developed deep learning models to forecast stock trends using historical data analysis.</p>
+                    <br>
+                    <strong>Key Tech:</strong>
+                    <ul>
+                        <li>Models: LSTM, RNN, CNN, Ensemble</li>
+                        <li>Tools: Python, VS Code</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <p class="status" style="color: var(--status-progress);">In Progress</p>
+                    <h3>Tourism App</h3>
+                    <p>A smart travel companion app that helps travelers discover and plan destinations with ease.</p>
+                    <br>
+                    <strong>Key Features:</strong>
+                    <ul>
+                        <li>Smart recommendations for destinations</li>
+                        <li>Real-time travel assistance</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-block">
+            <h3>B.Tech in Computer Science & Engineering</h3>
+            <p><strong>Specialization:</strong> Data Science</p>
+            <p><em>Gayatri Vidya Parishad College of Engineering</em></p>
+            <p>2023 - 2027</p>
+            <br>
+            <p style="font-size: 0.9rem;"><strong>Relevant Coursework:</strong> DBMS, Operating Systems, Linear Algebra, Discrete Mathematics.</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 class="section-title" style="color: white;">Get In Touch</h2>
+        <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> gembaliamrutha@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +91 9392826990</p>
+            <p><i class="fas fa-map-marker-alt"></i> Visakhapatnam, Andhra Pradesh</p>
+        </div>
+        <br>
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/amrutha-varshini-5726382a8/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.hackerrank.com/profile/gembaliamrutha" target="_blank"><i class="fab fa-hackerrank"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+        <br>
+        <p>&copy; 2025 Gembali Amrutha Varshini</p>
+    </footer>
+
+</body>
+</html>
